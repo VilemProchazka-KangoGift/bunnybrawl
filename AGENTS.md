@@ -40,6 +40,10 @@ The repo is large; most subsystems have their own skill in `.claude/skills/` —
 - **PlayerInput abstraction** — keyboard, rule-based AI, remote (network), touch, ML policy, synthetic random all implement `{ slot, getAction(state, ctx?) → InputState }`. `Simulator` holds `Map<PlayerSlot, PlayerInput>` — that map is the single source of truth (no inline branching).
 - **Host-authoritative netcode** — Trystero MQTT signaling + WebRTC. Host runs full simulation, broadcasts binary snapshots; guests interpolate + send inputs. No determinism requirements. See `network-multiplayer.md` skill.
 
+## Workstation disk cleanup
+
+For low disk space or a storage audit, read the installed ai-infra `knowledge/infra/workstation-storage.md` under **Disk cleanup triage**. Compare `git worktree list --porcelain` with physical siblings in `.worktrees`, `.claude/worktrees`, the parent project's worktree area and any Codex-managed locations in scope. Check current upstream ancestry, branches, pins, dirty and ignored files, and both directions of junctions. Multiple cue studies have shared `ghost-cues/node_modules` or the main checkout's dependencies. Resolve current targets before removing any owner. Preserve untracked mockups, captures, Playwright reports, `perf-runs` and test results. Confirm tracked evidence is retrievable through retained refs. For approved worktree-only retirement use normal Git removal, preserve branches and verify paths, registrations, branch tips and evidence blobs afterward.
+
 ## Build & Run
 
 ```bash
